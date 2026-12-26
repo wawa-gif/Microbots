@@ -1,0 +1,215 @@
+:root {
+  --bg: #000000;
+  --fg-primary: #ffffff;
+  --fg-secondary: #a0a0a0;
+  --fg-muted: #808080;
+  --fg-inactive: #404040;
+  --border: #252525;
+  --border-bright: #484848;
+  --accent: #355cff;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Monochrome custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303030;
+}
+
+/* Minimal monochrome range input */
+input[type='range'].swarm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].swarm-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 1px;
+  background: #383838;
+}
+
+input[type='range'].swarm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 7px;
+  height: 11px;
+  margin-top: -5px;
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+input[type='range'].swarm-slider::-moz-range-track {
+  width: 100%;
+  height: 1px;
+  background: #383838;
+}
+
+input[type='range'].swarm-slider::-moz-range-thumb {
+  width: 7px;
+  height: 11px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0;
+}
+
+/* Terminal UI helpers */
+.swarm-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--fg-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+  white-space: nowrap;
+}
+
+.swarm-btn:hover:not(:disabled) {
+  color: var(--fg-primary);
+  border-color: var(--fg-secondary);
+}
+
+.swarm-btn.active {
+  color: var(--fg-primary);
+  border-color: var(--fg-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.swarm-btn.accent-active {
+  color: var(--fg-primary);
+  border-color: var(--accent);
+  background: rgba(53, 92, 255, 0.12);
+}
+
+.swarm-panel {
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid var(--border);
+}
+
+.swarm-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 5px 0;
+}
+
+.swarm-input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  background: #050505;
+  color: var(--fg-primary);
+  font-size: 10px;
+  text-transform: none;
+  user-select: text;
+}
+
+.swarm-input:focus {
+  border-color: var(--fg-secondary);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes swarmBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: swarmBlink 1s steps(1) infinite;
+}
+
+@keyframes swarmGrainShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-18px, 14px, 0);
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0);
+  }
+  75% {
+    transform: translate3d(-9px, -11px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.swarm-grain-overlay {
+  position: fixed;
+  inset: -32px;
+  z-index: 10;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  opacity: 0.045;
+  animation: swarmGrainShift 0.36s steps(4) infinite;
+  will-change: transform;
+}
