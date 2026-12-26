@@ -97,6 +97,7 @@ export class PhysicsEngine {
   readonly spatialHash: SpatialHash;
   private time = 0;
   private frameIndex = 0;
+  private lastHashCount = -1;
 
   // Gesture interaction state
   private prevGesture: GestureType = 'NONE';
@@ -197,10 +198,15 @@ export class PhysicsEngine {
     const startupStrength = options.startupStrength ?? 1.0;
 
     // 1. Rebuild spatial hash for O(n) boids & density estimation
-    // Rebuild every 3rd frame for >= 4k particles, every frame below 4k
-    const rebuildHash = n < 4000 || this.frameIndex % 3 === 0;
+    // Always rebuild on frame 1 or after activeCount resize; every 3rd frame for >= 4k particles
+    const rebuildHash =
+      this.frameIndex === 1 ||
+      this.lastHashCount !== n ||
+      n < 4000 ||
+      this.frameIndex % 3 === 0;
     if (rebuildHash && flockingWeight > 0.02) {
       this.spatialHash.rebuild(pos, n);
+      this.lastHashCount = n;
     }
 
     // 2. Manage discrete gesture state transitions (grab capture, release, two-hand anchor, burst, split, swipe)

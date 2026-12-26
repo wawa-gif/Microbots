@@ -17,6 +17,8 @@ export class SpatialHash {
     this.tableMask = pow2 - 1;
     this.head = new Int32Array(pow2);
     this.next = new Int32Array(maxParticles);
+    this.head.fill(-1);
+    this.next.fill(-1);
     this.cellSize = cellSize;
     this.invCellSize = 1 / cellSize;
   }
@@ -71,7 +73,8 @@ export class SpatialHash {
       for (let cy = minY; cy <= maxY; cy++) {
         for (let cz = minZ; cz <= maxZ; cz++) {
           let idx = this.head[this.hashCell(cx, cy, cz)];
-          while (idx !== -1) {
+          let probes = 0;
+          while (idx !== -1 && probes++ < 48) {
             if (idx !== selfIndex) {
               const j3 = idx * 3;
               const dx = positions[j3] - x;
@@ -143,8 +146,9 @@ export class SpatialHash {
       const bucket =
         (Math.imul(ncx, 73856093) ^ Math.imul(ncy, 19349663) ^ Math.imul(ncz, 83492791)) & mask;
       let idx = head[bucket];
+      let probes = 0;
 
-      while (idx !== -1) {
+      while (idx !== -1 && probes++ < 48) {
         if (idx !== selfIndex) {
           const j3 = idx * 3;
           const dx = positions[j3] - x;
